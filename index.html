@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bewerber-Anruf erfassen | Roth GmbH</title>
+<style>
+  :root{
+    --blue: #1d4e89;
+    --blue-dark: #143a64;
+    --blue-light: #eaf1f8;
+    --gray: #6b7280;
+    --gray-light: #f4f5f7;
+    --border: #d7dce3;
+    --green: #2e7d4f;
+    --text: #1f2937;
+  }
+  *{ box-sizing: border-box; }
+  body{
+    margin:0;
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: var(--gray-light);
+    color: var(--text);
+    padding: 24px;
+  }
+  .wrap{
+    max-width: 640px;
+    margin: 0 auto;
+  }
+  header{
+    background: var(--blue);
+    color: #fff;
+    padding: 18px 24px;
+    border-radius: 8px 8px 0 0;
+  }
+  header h1{
+    margin:0;
+    font-size: 1.3rem;
+    font-weight: 600;
+  }
+  header p{
+    margin: 4px 0 0;
+    font-size: 0.85rem;
+    color: #cfe0f2;
+  }
+  form{
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 0 0 8px 8px;
+    padding: 24px;
+  }
+  .row{
+    display: flex;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+  .row > div{ flex: 1; }
+  label{
+    display:block;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--gray);
+    margin-bottom: 4px;
+  }
+  input, select, textarea{
+    width: 100%;
+    padding: 9px 10px;
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    font-size: 0.95rem;
+    font-family: inherit;
+    background: #fff;
+  }
+  input:focus, select:focus, textarea:focus{
+    outline: none;
+    border-color: var(--blue);
+    box-shadow: 0 0 0 2px var(--blue-light);
+  }
+  textarea{ resize: vertical; min-height: 70px; }
+  fieldset{
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    padding: 10px 12px;
+    margin-bottom: 14px;
+  }
+  fieldset legend{
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--gray);
+    padding: 0 4px;
+  }
+  .checkrow{
+    display:flex;
+    align-items:center;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+  .checkrow input{ width: auto; }
+  .btn-row{
+    display:flex;
+    gap: 10px;
+    margin-top: 18px;
+    flex-wrap: wrap;
+  }
+  button{
+    border: none;
+    border-radius: 5px;
+    padding: 10px 18px;
+    font-size: 0.92rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .primary{ background: var(--blue); color: #fff; }
+  .primary:hover{ background: var(--blue-dark); }
+  .secondary{ background: var(--blue-light); color: var(--blue-dark); }
+  .secondary:hover{ background: #d9e6f4; }
+  .ghost{ background: transparent; color: var(--gray); border: 1px solid var(--border); }
+  .ghost:hover{ background: var(--gray-light); }
+
+  #status{
+    margin-top: 12px;
+    font-size: 0.88rem;
+    color: var(--green);
+    display: none;
+  }
+
+  /* Liste */
+  .list-section{
+    margin-top: 24px;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 18px;
+  }
+  .list-section h2{
+    margin: 0 0 10px;
+    font-size: 1rem;
+    color: var(--blue-dark);
+  }
+  table{
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.85rem;
+  }
+  th, td{
+    text-align: left;
+    padding: 6px 8px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+  th{ color: var(--gray); font-weight: 600; }
+  tr:hover td{ background: var(--gray-light); }
+  .empty{
+    color: var(--gray);
+    font-size: 0.88rem;
+    padding: 8px 0;
+  }
+  .del-btn{
+    background: none;
+    border: none;
+    color: #b3261e;
+    font-size: 0.8rem;
+    cursor: pointer;
+    padding: 0;
+    font-weight: 600;
+  }
+  .hint{
+    font-size: 0.78rem;
+    color: var(--gray);
+    margin-top: 4px;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <h1>Bewerber-Anruf erfassen</h1>
+    <p>Roth GmbH – Schnellerfassung für Telefonzentrale</p>
+  </header>
+
+  <form id="form">
+    <div class="row">
+      <div>
+        <label for="datum">Datum</label>
+        <input type="date" id="datum" required>
+      </div>
+      <div>
+        <label for="uhrzeit">Uhrzeit</label>
+        <input type="time" id="uhrzeit" required>
+      </div>
+    </div>
+
+    <div class="row">
+      <div>
+        <label for="name">Name des Anrufers</label>
+        <input type="text" id="name" placeholder="Vor- und Nachname" required>
+      </div>
+      <div>
+        <label for="telefon">Telefonnummer</label>
+        <input type="tel" id="telefon" placeholder="z. B. 0631 1234567" required>
+      </div>
+    </div>
+
+    <div class="row">
+      <div>
+        <label for="position">Interesse an</label>
+        <select id="position">
+          <option value="">– bitte wählen –</option>
+          <option>Tiefbaufacharbeiter</option>
+          <option>Baugeräteführer</option>
+          <option>Rohrleger</option>
+          <option>Bauleiter / Polier</option>
+          <option>Auszubildender</option>
+          <option>Gewerblicher Helfer</option>
+          <option>Sonstige / unklar</option>
+        </select>
+      </div>
+      <div>
+        <label for="fuehrerschein">Führerschein</label>
+        <input type="text" id="fuehrerschein" placeholder="z. B. Klasse B, C, CE">
+      </div>
+    </div>
+
+    <div class="row">
+      <div>
+        <label for="erfahrung">Erfahrung / Qualifikation (kurz)</label>
+        <input type="text" id="erfahrung" placeholder="z. B. 5 Jahre Kanalbau">
+      </div>
+      <div>
+        <label for="verfuegbar">Verfügbar ab</label>
+        <input type="text" id="verfuegbar" placeholder="z. B. sofort / 01.08.">
+      </div>
+    </div>
+
+    <fieldset>
+      <legend>Rückruf</legend>
+      <div class="checkrow">
+        <input type="checkbox" id="ruckruf">
+        <label for="ruckruf" style="margin:0;">Rückruf gewünscht</label>
+      </div>
+      <label for="ruckrufzeit">Bevorzugtes Zeitfenster</label>
+      <input type="text" id="ruckrufzeit" placeholder="z. B. nachmittags, ab 14 Uhr">
+    </fieldset>
+
+    <div>
+      <label for="bemerkung">Bemerkungen</label>
+      <textarea id="bemerkung" placeholder="Sonstige Notizen zum Anruf"></textarea>
+    </div>
+
+    <div class="row" style="margin-top:14px;">
+      <div>
+        <label for="erfasstvon">Aufgenommen von</label>
+        <input type="text" id="erfasstvon" placeholder="Name Mitarbeiter/in">
+      </div>
+    </div>
+
+    <div class="btn-row">
+      <button type="submit" class="primary">Eintrag speichern</button>
+      <button type="button" class="secondary" id="mailBtn">Per E-Mail senden</button>
+      <button type="reset" class="ghost">Formular leeren</button>
+    </div>
+    <div id="status">Eintrag gespeichert.</div>
+  </form>
+
+  <div class="list-section">
+    <h2>Erfasste Anrufe (lokal gespeichert)</h2>
+    <div id="tableWrap"><p class="empty">Noch keine Einträge vorhanden.</p></div>
+    <div class="btn-row">
+      <button type="button" class="secondary" id="exportBtn">Als CSV exportieren</button>
+      <button type="button" class="ghost" id="clearBtn">Alle Einträge löschen</button>
+    </div>
+    <p class="hint">Die Einträge werden nur lokal in diesem Browser gespeichert (localStorage). Bei Bedarf regelmäßig per CSV exportieren oder per E-Mail weiterleiten.</p>
+  </div>
+
+</div>
+
+<script>
+  const STORAGE_KEY = 'bewerber_anrufe';
+
+  // Datum/Uhrzeit vorbelegen
+  const now = new Date();
+  document.getElementById('datum').value = now.toISOString().slice(0,10);
+  document.getElementById('uhrzeit').value = now.toTimeString().slice(0,5);
+
+  function getEntries(){
+    return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+  }
+  function saveEntries(entries){
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(entries));
+  }
+
+  function readForm(){
+    return {
+      datum: document.getElementById('datum').value,
+      uhrzeit: document.getElementById('uhrzeit').value,
+      name: document.getElementById('name').value,
+      telefon: document.getElementById('telefon').value,
+      position: document.getElementById('position').value,
+      fuehrerschein: document.getElementById('fuehrerschein').value,
+      erfahrung: document.getElementById('erfahrung').value,
+      verfuegbar: document.getElementById('verfuegbar').value,
+      ruckruf: document.getElementById('ruckruf').checked ? 'Ja' : 'Nein',
+      ruckrufzeit: document.getElementById('ruckrufzeit').value,
+      bemerkung: document.getElementById('bemerkung').value,
+      erfasstvon: document.getElementById('erfasstvon').value
+    };
+  }
+
+  function renderTable(){
+    const entries = getEntries();
+    const wrap = document.getElementById('tableWrap');
+    if(entries.length === 0){
+      wrap.innerHTML = '<p class="empty">Noch keine Einträge vorhanden.</p>';
+      return;
+    }
+    let html = '<table><thead><tr>' +
+      '<th>Datum</th><th>Zeit</th><th>Name</th><th>Telefon</th>' +
+      '<th>Position</th><th>Rückruf</th><th></th></tr></thead><tbody>';
+    entries.forEach((e, i) => {
+      html += `<tr>
+        <td>${e.datum}</td>
+        <td>${e.uhrzeit}</td>
+        <td>${e.name}</td>
+        <td>${e.telefon}</td>
+        <td>${e.position}</td>
+        <td>${e.ruckruf}${e.ruckrufzeit ? ' ('+e.ruckrufzeit+')' : ''}</td>
+        <td><button class="del-btn" data-idx="${i}">Löschen</button></td>
+      </tr>`;
+    });
+    html += '</tbody></table>';
+    wrap.innerHTML = html;
+
+    wrap.querySelectorAll('.del-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const idx = parseInt(btn.dataset.idx, 10);
+        const entries = getEntries();
+        entries.splice(idx, 1);
+        saveEntries(entries);
+        renderTable();
+      });
+    });
+  }
+
+  document.getElementById('form').addEventListener('submit', function(e){
+    e.preventDefault();
+    const entry = readForm();
+    if(!entry.name || !entry.telefon){
+      alert('Bitte mindestens Name und Telefonnummer angeben.');
+      return;
+    }
+    const entries = getEntries();
+    entries.push(entry);
+    saveEntries(entries);
+    renderTable();
+
+    const status = document.getElementById('status');
+    status.style.display = 'block';
+    setTimeout(() => status.style.display = 'none', 2500);
+
+    this.reset();
+    document.getElementById('datum').value = new Date().toISOString().slice(0,10);
+    document.getElementById('uhrzeit').value = new Date().toTimeString().slice(0,5);
+  });
+
+  document.getElementById('mailBtn').addEventListener('click', function(){
+    const e = readForm();
+    const subject = encodeURIComponent('Bewerber-Anruf: ' + (e.name || 'unbekannt'));
+    const body = encodeURIComponent(
+`Bewerber-Anruf erfasst
+
+Datum: ${e.datum}
+Uhrzeit: ${e.uhrzeit}
+Name: ${e.name}
+Telefon: ${e.telefon}
+Interesse an: ${e.position}
+Führerschein: ${e.fuehrerschein}
+Erfahrung/Qualifikation: ${e.erfahrung}
+Verfügbar ab: ${e.verfuegbar}
+Rückruf gewünscht: ${e.ruckruf} ${e.ruckrufzeit ? '('+e.ruckrufzeit+')' : ''}
+Bemerkungen: ${e.bemerkung}
+
+Aufgenommen von: ${e.erfasstvon}`
+    );
+    window.location.href = `mailto:?subject=${subject}&body=${body}`;
+  });
+
+  document.getElementById('exportBtn').addEventListener('click', function(){
+    const entries = getEntries();
+    if(entries.length === 0){
+      alert('Keine Einträge zum Exportieren vorhanden.');
+      return;
+    }
+    const headers = ['Datum','Uhrzeit','Name','Telefon','Position','Führerschein','Erfahrung','Verfügbar ab','Rückruf','Rückrufzeit','Bemerkung','Erfasst von'];
+    const rows = entries.map(e => [
+      e.datum, e.uhrzeit, e.name, e.telefon, e.position, e.fuehrerschein,
+      e.erfahrung, e.verfuegbar, e.ruckruf, e.ruckrufzeit, e.bemerkung, e.erfasstvon
+    ]);
+    let csv = headers.join(';') + '\n';
+    rows.forEach(r => {
+      csv += r.map(v => '"' + String(v || '').replace(/"/g,'""') + '"').join(';') + '\n';
+    });
+    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+    const link = document.createElement('a');
+    link.href = URL.createObjectURL(blob);
+    link.download = 'bewerber_anrufe.csv';
+    link.click();
+  });
+
+  document.getElementById('clearBtn').addEventListener('click', function(){
+    if(confirm('Wirklich alle gespeicherten Einträge löschen?')){
+      localStorage.removeItem(STORAGE_KEY);
+      renderTable();
+    }
+  });
+
+  renderTable();
+</script>
+</body>
+</html>
